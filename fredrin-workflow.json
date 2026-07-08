@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "skill": "grill-with-docs",
+      "label": "Grill the plan",
+      "oneLiner": "Stress-test the plan against CONTEXT.md and past ADRs before any code, sharpening terms and decisions.",
+      "phase": "plan"
+    },
+    {
+      "skill": "to-spec",
+      "label": "Research & spec",
+      "oneLiner": "Research prior art, then turn the rough intent into a precise, executable spec.",
+      "phase": "plan"
+    },
+    {
+      "skill": "diagnosing-bugs",
+      "label": "Diagnose first",
+      "oneLiner": "Reproduce and root-cause the bug with a disciplined loop before attempting a fix.",
+      "phase": "plan"
+    },
+    {
+      "skill": "prototype",
+      "label": "Prototype",
+      "oneLiner": "Build a throwaway prototype to flesh out the design before committing to it.",
+      "phase": "design"
+    },
+    {
+      "skill": "tdd",
+      "label": "Test-driven",
+      "oneLiner": "Write failing tests first, then the minimum code to make them pass.",
+      "phase": "verify"
+    },
+    {
+      "skill": "code-review",
+      "label": "Code review",
+      "oneLiner": "Run an adversarial review of the diff for correctness, security, and simplicity.",
+      "phase": "verify",
+      "blocking": true
+    }
+  ],
+  "recipes": [
+    {
+      "id": "spec-first-feature",
+      "label": "Spec-first feature",
+      "steps": ["grill-with-docs", "to-spec", "tdd", "code-review"]
+    },
+    {
+      "id": "bug-fix",
+      "label": "Diagnose & fix a bug",
+      "steps": ["diagnosing-bugs", "tdd", "code-review"]
+    }
+  ]
+}
